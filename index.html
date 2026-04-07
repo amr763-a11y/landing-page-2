@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landing Page Demo</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0f0f0f;
+  color:white;
+}
+
+html{scroll-behavior:smooth;}
+
+header{
+  text-align:center;
+  padding:90px 20px;
+  background:linear-gradient(135deg,#111,#1f1f1f);
+  position:relative;
+}
+
+h1{font-size:42px;margin-bottom:10px;}
+p{opacity:0.85;font-size:18px;}
+
+.btn{
+  display:inline-block;
+  padding:12px 20px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:bold;
+  margin:10px;
+  transition:0.3s;
+  cursor:pointer;
+}
+
+.btn:hover{transform:scale(1.05);}
+
+.cta{background:#00ff88;color:black;}
+.whatsapp{background:#25D366;color:white;}
+.lang{background:#444;color:white;border:none;}
+
+section{
+  padding:50px 20px;
+  text-align:center;
+}
+
+.cards{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+  margin-top:30px;
+}
+
+.card{
+  background:#1c1c1c;
+  padding:20px;
+  border-radius:12px;
+  width:220px;
+}
+
+.testimonials{
+  background:#111;
+  padding:60px 20px;
+}
+
+.testimonial{
+  max-width:500px;
+  margin:10px auto;
+  background:#1c1c1c;
+  padding:20px;
+  border-radius:12px;
+}
+
+footer{
+  text-align:center;
+  padding:30px;
+  background:#111;
+  margin-top:40px;
+}
+
+.floating{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  color:white;
+  padding:14px 18px;
+  border-radius:50px;
+  text-decoration:none;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<!-- زر اللغة -->
+<button class="btn lang" onclick="toggleLang()">🌐 EN / AR</button>
+
+<h1 id="title">🚀 احصل على موقع احترافي يجيب لك عملاء حقيقيين</h1>
+<p id="subtitle">تصميم سريع - احترافي - يساعدك على زيادة المبيعات</p>
+
+<a href="#contact" class="btn cta" id="btn1">ابدأ مشروعك الآن</a>
+<a href="https://wa.me/201055801389" class="btn whatsapp" id="btn2">تواصل واتساب</a>
+
+</header>
+
+<section>
+<h2 id="why">🔥 لماذا تختارني؟</h2>
+
+<div class="cards">
+  <div class="card">⚡ سرعة<br><span id="c1">مواقع سريعة جداً</span></div>
+  <div class="card">📱 متجاوب<br><span id="c2">كل الأجهزة</span></div>
+  <div class="card">💰 يجيب عملاء<br><span id="c3">زيادة مبيعات</span></div>
+</div>
+</section>
+
+<section class="testimonials">
+<h2 id="reviews">⭐ آراء العملاء</h2>
+
+<div class="testimonial" id="t1">
+"موقع احترافي جداً وساعدني أجيب عملاء"
+</div>
+
+<div class="testimonial" id="t2">
+"تصميم سريع وجميل جدًا"
+</div>
+</section>
+
+<section id="contact">
+<h2 id="contactTitle">🔥 جاهز تبدأ؟</h2>
+<p id="contactText">تواصل الآن وابدأ مشروعك خلال 24 ساعة</p>
+
+<a href="mailto:amrgaming763@email.com" class="btn cta">إرسال إيميل</a>
+<a href="https://wa.me/201055801389" class="btn whatsapp">واتساب مباشر</a>
+</section>
+
+<footer>
+© 2026 Landing Page Demo
+</footer>
+
+<a href="https://wa.me/201055801389" class="floating">💬 واتساب</a>
+
+<script>
+let isEnglish = false;
+
+// حفظ اللغة
+if(localStorage.getItem("lang")==="en"){
+  isEnglish = true;
+  setLang(true);
+}
+
+function toggleLang(){
+  isEnglish = !isEnglish;
+  localStorage.setItem("lang", isEnglish ? "en":"ar");
+  setLang(isEnglish);
+}
+
+function setLang(en){
+
+if(en){
+  document.getElementById("title").innerText = "🚀 Get a professional website that brings real clients";
+  document.getElementById("subtitle").innerText = "Fast - Professional - Boost your sales";
+  document.getElementById("btn1").innerText = "Start Your Project";
+  document.getElementById("btn2").innerText = "WhatsApp";
+
+  document.getElementById("why").innerText = "🔥 Why choose me?";
+  document.getElementById("reviews").innerText = "⭐ Client Reviews";
+  document.getElementById("contactTitle").innerText = "🔥 Ready to start?";
+  document.getElementById("contactText").innerText = "Contact me now and start your project within 24 hours";
+
+  document.getElementById("c1").innerText = "Very fast websites";
+  document.getElementById("c2").innerText = "Fully responsive";
+  document.getElementById("c3").innerText = "Increase sales";
+
+  document.getElementById("t1").innerText = "Very professional website, helped me get clients";
+  document.getElementById("t2").innerText = "Fast and beautiful design";
+
+}else{
+  document.getElementById("title").innerText = "🚀 احصل على موقع احترافي يجيب لك عملاء حقيقيين";
+  document.getElementById("subtitle").innerText = "تصميم سريع - احترافي - يساعدك على زيادة المبيعات";
+  document.getElementById("btn1").innerText = "ابدأ مشروعك الآن";
+  document.getElementById("btn2").innerText = "تواصل واتساب";
+
+  document.getElementById("why").innerText = "🔥 لماذا تختارني؟";
+  document.getElementById("reviews").innerText = "⭐ آراء العملاء";
+  document.getElementById("contactTitle").innerText = "🔥 جاهز تبدأ؟";
+  document.getElementById("contactText").innerText = "تواصل الآن وابدأ مشروعك خلال 24 ساعة";
+
+  document.getElementById("c1").innerText = "مواقع سريعة جداً";
+  document.getElementById("c2").innerText = "كل الأجهزة";
+  document.getElementById("c3").innerText = "زيادة مبيعات";
+
+  document.getElementById("t1").innerText = "موقع احترافي جداً وساعدني أجيب عملاء";
+  document.getElementById("t2").innerText = "تصميم سريع وجميل جدًا";
+}
+}
+</script>
+
+</body>
+</html>
